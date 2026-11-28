@@ -55,8 +55,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -109,6 +109,7 @@
         <!-- Personal is hidden until real photos land (the section carries the hidden attribute)
         <li><a href="#personal">Personal</a></li>
         -->
+        <li><a href="#honors">Honors</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
@@ -187,8 +188,8 @@
                  dissolves into the dark page; the transparent cutout sits on
                  the light page (CSS swaps them, only one is in the
                  accessibility tree). -->
-            <img src="images/profile.png" alt="Seungbeom Seo" class="about__photo-img about__photo-img--dark">
-            <img src="images/profile-cutout.png" alt="Seungbeom Seo" class="about__photo-img about__photo-img--light">
+            <img src="images/profile.webp" alt="Seungbeom Seo" width="480" height="560" loading="lazy" decoding="async" class="about__photo-img about__photo-img--dark">
+            <img src="images/profile-cutout.webp" alt="Seungbeom Seo" width="413" height="531" loading="lazy" decoding="async" class="about__photo-img about__photo-img--light">
           </div>
         </div>
         <div class="about__text reveal">
@@ -226,37 +227,93 @@
       <h2 class="section__title reveal">
         <span class="section__number" aria-hidden="true">02.</span> Research
       </h2>
-      <p class="section__intro reveal">My research lies at the intersection of neuroscience and engineering, focusing on understanding and interfacing with the human brain.</p>
-      <div class="research__grid">
-        <div class="research__card reveal" data-delay="0">
-          <div class="research__card-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <p class="section__intro reveal">I study human perception and decision-making with EEG, eye tracking, and fMRI, and apply what those signals reveal to brain&ndash;computer interfaces. Three lines of work so far.</p>
+      <div class="project__list">
+        <article class="project reveal">
+          <figure class="project__figure">
+            <svg viewBox="0 0 480 262" role="img" aria-labelledby="fig-bci-title">
+              <title id="fig-bci-title">Closed loop: motor imagery is decoded from EEG and moves a dot stimulus that the same person is watching.</title>
+              <defs><marker id="arr-bci" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" class="fig-accent"/></marker></defs>
+              <circle cx="95" cy="142" r="46" class="fig-line"/><path d="M87 98 L95 85 L103 98" class="fig-line"/><path d="M49 133 q-7 9 0 18 M141 133 q7 9 0 18" class="fig-line"/><circle cx="73.8" cy="120.8" r="3" class="fig-dot"/><circle cx="95.0" cy="120.8" r="3" class="fig-dot"/><circle cx="116.2" cy="120.8" r="3" class="fig-dot"/><circle cx="73.8" cy="142.0" r="4" class="fig-accent-fill"/><circle cx="95.0" cy="142.0" r="3" class="fig-dot"/><circle cx="116.2" cy="142.0" r="4" class="fig-accent-fill"/><circle cx="73.8" cy="163.2" r="3" class="fig-dot"/><circle cx="95.0" cy="163.2" r="3" class="fig-dot"/><circle cx="116.2" cy="163.2" r="3" class="fig-dot"/>
+              <text x="95" y="222" class="fig-label">motor imagery</text>
+              <rect x="190" y="26" width="100" height="50" rx="10" class="fig-box"/>
+              <path d="M204 51 q6 -15 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" class="fig-accent"/>
+              <text x="240" y="96" class="fig-label">EEG decoder</text>
+              <circle cx="385" cy="142" r="50" class="fig-line"/>
+              <line x1="341" y1="128" x2="349" y2="128" class="fig-streak"/><circle cx="352" cy="128" r="2.6" class="fig-accent-fill"/><line x1="361" y1="112" x2="369" y2="112" class="fig-streak"/><circle cx="372" cy="112" r="2.6" class="fig-accent-fill"/><line x1="387" y1="122" x2="395" y2="122" class="fig-streak"/><circle cx="398" cy="122" r="2.6" class="fig-accent-fill"/><line x1="407" y1="142" x2="415" y2="142" class="fig-streak"/><circle cx="418" cy="142" r="2.6" class="fig-accent-fill"/><line x1="351" y1="152" x2="359" y2="152" class="fig-streak"/><circle cx="362" cy="152" r="2.6" class="fig-accent-fill"/><line x1="377" y1="146" x2="385" y2="146" class="fig-streak"/><circle cx="388" cy="146" r="2.6" class="fig-accent-fill"/><line x1="399" y1="166" x2="407" y2="166" class="fig-streak"/><circle cx="410" cy="166" r="2.6" class="fig-accent-fill"/><line x1="361" y1="176" x2="369" y2="176" class="fig-streak"/><circle cx="372" cy="176" r="2.6" class="fig-accent-fill"/><line x1="383" y1="184" x2="391" y2="184" class="fig-streak"/><circle cx="394" cy="184" r="2.6" class="fig-accent-fill"/><line x1="339" y1="170" x2="347" y2="170" class="fig-streak"/><circle cx="350" cy="170" r="2.6" class="fig-accent-fill"/><line x1="391" y1="104" x2="399" y2="104" class="fig-streak"/><circle cx="402" cy="104" r="2.6" class="fig-accent-fill"/><line x1="369" y1="132" x2="377" y2="132" class="fig-streak"/><circle cx="380" cy="132" r="2.6" class="fig-accent-fill"/>
+              <text x="385" y="222" class="fig-label">visual motion</text>
+              <path d="M112 94 C128 58 156 51 184 51" class="fig-accent" marker-end="url(#arr-bci)"/>
+              <path d="M296 51 C324 51 352 60 366 90" class="fig-accent" marker-end="url(#arr-bci)"/>
+              <path d="M344 184 C300 236 182 236 138 186" class="fig-accent fig-dashed" marker-end="url(#arr-bci)"/>
+              <text x="240" y="252" class="fig-label">seen by the same observer</text>
+            </svg>
+          </figure>
+          <div class="project__body">
+            <p class="project__eyebrow"><span aria-hidden="true">01</span> Closed-loop BCI and visual perception</p>
+            <h3 class="project__title">Does controlling a stimulus with your brain change how you see it?</h3>
+            <dl class="project__points">
+              <div><dt>Question</dt><dd>Whether closed-loop motor-imagery BCI training alters perception of the visual motion it controls.</dd></div>
+              <div><dt>Approach</dt><dd>EEG-based motor-imagery BCI training in a closed loop, paired with visual-motion psychophysics and EEG neurometric functions measured against behavior.</dd></div>
+              <div><dt>Finding</dt><dd>Training transfers to perception of the controlled stimulus, which suggests that imagined movement may become bound to its visual effect.</dd></div>
+            </dl>
+            <p class="project__links">Manuscript in preparation &middot; presented at SfN 2026, VSS 2026, and BESK 2026 (Outstanding Paper Award)</p>
           </div>
-          <h3>BCI / BMI</h3>
-          <p>Brain-Computer &amp; Brain-Machine Interfaces enabling direct neural communication with external devices.</p>
-        </div>
-        <div class="research__card reveal" data-delay="1">
-          <div class="research__card-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </article>
+        <article class="project reveal">
+          <figure class="project__figure">
+            <svg viewBox="0 0 480 262" role="img" aria-labelledby="fig-choice-title">
+              <title id="fig-choice-title">Choice sets of 6 and 24 options with a gaze path drawn over each. Eye gaze and EEG were recorded during every choice.</title>
+              <defs><marker id="arr-choice" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" class="fig-accent"/></marker></defs>
+              <text x="112" y="50" class="fig-label fig-label--strong">6 options</text>
+              <text x="354" y="50" class="fig-label fig-label--strong">24 options</text>
+              <rect x="38" y="78" width="40" height="40" rx="7" class="fig-cell"/><rect x="92" y="78" width="40" height="40" rx="7" class="fig-cell"/><rect x="146" y="78" width="40" height="40" rx="7" class="fig-cell"/><rect x="38" y="132" width="40" height="40" rx="7" class="fig-cell"/><rect x="92" y="132" width="40" height="40" rx="7" class="fig-cell"/><rect x="146" y="132" width="40" height="40" rx="7" class="fig-cell"/><rect x="262" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="294" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="326" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="358" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="390" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="422" y="66" width="24" height="24" rx="5" class="fig-cell"/><rect x="262" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="294" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="326" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="358" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="390" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="422" y="98" width="24" height="24" rx="5" class="fig-cell"/><rect x="262" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="294" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="326" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="358" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="390" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="422" y="130" width="24" height="24" rx="5" class="fig-cell"/><rect x="262" y="162" width="24" height="24" rx="5" class="fig-cell"/><rect x="294" y="162" width="24" height="24" rx="5" class="fig-cell"/><rect x="326" y="162" width="24" height="24" rx="5" class="fig-cell"/><rect x="358" y="162" width="24" height="24" rx="5" class="fig-cell"/><rect x="390" y="162" width="24" height="24" rx="5" class="fig-cell"/><rect x="422" y="162" width="24" height="24" rx="5" class="fig-cell"/>
+              <polyline points="58,98 112,98 112,152 166,152 166,98" class="fig-accent"/><circle cx="58" cy="98" r="3.4" class="fig-accent-fill"/><circle cx="112" cy="98" r="3.4" class="fig-accent-fill"/><circle cx="112" cy="152" r="3.4" class="fig-accent-fill"/><circle cx="166" cy="152" r="3.4" class="fig-accent-fill"/><circle cx="166" cy="98" r="3.4" class="fig-accent-fill"/>
+              <polyline points="306,110 338,110 338,142 370,142 370,110 370,78" class="fig-accent"/><circle cx="306" cy="110" r="3.4" class="fig-accent-fill"/><circle cx="338" cy="110" r="3.4" class="fig-accent-fill"/><circle cx="338" cy="142" r="3.4" class="fig-accent-fill"/><circle cx="370" cy="142" r="3.4" class="fig-accent-fill"/><circle cx="370" cy="110" r="3.4" class="fig-accent-fill"/><circle cx="370" cy="78" r="3.4" class="fig-accent-fill"/>
+              <path d="M206 130 L246 130" class="fig-accent" marker-end="url(#arr-choice)"/>
+              <text x="240" y="236" class="fig-label">gaze path and EEG recorded during each choice</text>
+            </svg>
+          </figure>
+          <div class="project__body">
+            <p class="project__eyebrow"><span aria-hidden="true">02</span> Decision-making under choice overload</p>
+            <h3 class="project__title">Why does making a choice easier not make it better?</h3>
+            <dl class="project__points">
+              <div><dt>Question</dt><dd>Whether lowering cognitive demand helps people choose well from large sets.</dd></div>
+              <div><dt>Approach</dt><dd>Two experiments with sets of 6 to 24 options, recorded with EEG and eye tracking. Demand was lowered with more attractive sets or with a shortlist tool.</dd></div>
+              <div><dt>Finding</dt><dd>Decisions got faster but not better. Gaze showed narrower search and EEG showed less working-memory engagement per option. People conserved effort instead of spending it.</dd></div>
+            </dl>
+            <p class="project__links"><a href="https://doi.org/10.1016/j.isci.2026.117616" target="_blank" rel="noopener"><cite>iScience</cite> (2026) &rarr;</a></p>
           </div>
-          <h3>Neural Encoding &amp; Decoding</h3>
-          <p>Decoding vision and motor control signals from neural activity to understand brain representations.</p>
-        </div>
-        <div class="research__card reveal" data-delay="2">
-          <div class="research__card-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </article>
+        <article class="project reveal">
+          <figure class="project__figure">
+            <svg viewBox="0 0 480 232" role="img" aria-labelledby="fig-dip-title">
+              <title id="fig-dip-title">Resting-state EEG from three groups, compared on spectral power and inter-channel coherence. Theta power was higher in DIP than in PD and controls. Delta coherence was higher in DIP than in PD.</title>
+              <defs><marker id="arr-dip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" class="fig-accent"/></marker></defs>
+              <rect x="20" y="44" width="104" height="34" rx="17" class="fig-box"/><text x="72" y="66" class="fig-label fig-label--strong">DIP · n = 15</text><rect x="20" y="94" width="104" height="34" rx="17" class="fig-box"/><text x="72" y="116" class="fig-label fig-label--strong">PD · n = 41</text><rect x="20" y="144" width="104" height="34" rx="17" class="fig-box"/><text x="72" y="166" class="fig-label fig-label--strong">HC · n = 12</text>
+              <path d="M132 111 L172 111" class="fig-accent" marker-end="url(#arr-dip)"/>
+              <circle cx="240" cy="111" r="52" class="fig-line"/><path d="M232 61 L240 48 L248 61" class="fig-line"/><path d="M188 102 q-7 9 0 18 M292 102 q7 9 0 18" class="fig-line"/><circle cx="216.1" cy="87.1" r="3" class="fig-dot"/><circle cx="240.0" cy="87.1" r="3" class="fig-dot"/><circle cx="263.9" cy="87.1" r="3" class="fig-dot"/><circle cx="216.1" cy="111.0" r="3" class="fig-dot"/><circle cx="240.0" cy="111.0" r="3" class="fig-dot"/><circle cx="263.9" cy="111.0" r="3" class="fig-dot"/><circle cx="216.1" cy="134.9" r="3" class="fig-dot"/><circle cx="240.0" cy="134.9" r="3" class="fig-dot"/><circle cx="263.9" cy="134.9" r="3" class="fig-dot"/>
+              <path d="M214 90 Q240 62 266 90" class="fig-accent"/><path d="M214 111 Q240 136 266 135" class="fig-accent"/><path d="M214 135 Q190 122 214 90" class="fig-accent"/>
+              <text x="240" y="196" class="fig-label">resting-state EEG</text>
+              <path d="M300 111 L330 111" class="fig-accent" marker-end="url(#arr-dip)"/>
+              <rect x="338" y="46" width="126" height="54" rx="10" class="fig-box"/><text x="401" y="68" class="fig-label">theta power</text><text x="401" y="88" class="fig-label fig-label--strong">DIP &gt; PD, HC</text><rect x="338" y="122" width="126" height="54" rx="10" class="fig-box"/><text x="401" y="144" class="fig-label">delta coherence</text><text x="401" y="164" class="fig-label fig-label--strong">DIP &gt; PD</text>
+            </svg>
+          </figure>
+          <div class="project__body">
+            <p class="project__eyebrow"><span aria-hidden="true">03</span> Clinical EEG markers</p>
+            <h3 class="project__title">Can resting EEG tell drug-induced parkinsonism from Parkinson&#39;s disease?</h3>
+            <dl class="project__points">
+              <div><dt>Question</dt><dd>The two conditions share symptoms but differ in cause, so diagnosis needs objective markers.</dd></div>
+              <div><dt>Approach</dt><dd>Retrospective resting-state EEG from 15 DIP patients, 41 de novo PD patients, and 12 healthy controls, compared on spectral power and inter-channel coherence. A joint project with Dongtan Sacred Heart Hospital.</dd></div>
+              <div><dt>Finding</dt><dd>DIP showed higher theta power than PD and controls, and higher delta coherence than PD.</dd></div>
+            </dl>
+            <p class="project__links"><a href="https://doi.org/10.1016/j.clinph.2024.10.013" target="_blank" rel="noopener"><cite>Clinical Neurophysiology</cite> (2024) &rarr;</a></p>
           </div>
-          <h3>Cognitive Neuroscience</h3>
-          <p>Investigating the neural mechanisms underlying cognition, perception, and decision-making.</p>
-        </div>
-        <div class="research__card reveal" data-delay="3">
-          <div class="research__card-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Brain Imaging</h3>
-          <p>Leveraging neuroimaging modalities (EEG, fMRI) to observe and analyze brain structure and function.</p>
-        </div>
+        </article>
       </div>
+      <dl class="toolbox reveal">
+        <div><dt>Methods</dt><dd>EEG &middot; fMRI &middot; Eye tracking</dd></div>
+        <div><dt>Tools</dt><dd>MATLAB &middot; Python &middot; EEGLAB &middot; SPM &middot; FSL</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -268,12 +325,25 @@
       </h2>
       <ol class="pub__list">
         <li class="reveal">
+          <div class="pub__item pub__item--static">
+            <div class="pub__year">2026</div>
+            <div class="pub__details">
+              <h3 class="pub__title">Closed-loop brain&ndash;computer interface training may bind imagined movement to its visual effect</h3>
+              <p class="pub__authors"><strong>S. Seo</strong>, O.-S. Kwon &amp; S.-P. Kim</p>
+              <div class="pub__badges">
+                <span class="pub__status">In preparation</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="reveal">
           <a href="https://doi.org/10.1016/j.isci.2026.117616" target="_blank" rel="noopener" class="pub__item">
             <div class="pub__year">2026</div>
             <div class="pub__details">
               <h3 class="pub__title">Reducing cognitive demand fails to mitigate choice overload: Multimodal neural and gaze evidence for effort conservation</h3>
               <p class="pub__authors"><strong>S. Seo</strong>, S. Lee, N. Lee &amp; S.-P. Kim</p>
               <p class="pub__venue"><cite>iScience</cite>, 29, 117616</p>
+              <p class="pub__summary">Lowering cognitive demand sped up decisions without improving them. Gaze and EEG showed people conserving effort as choice sets grew.</p>
             </div>
             <span class="pub__arrow" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -287,6 +357,7 @@
               <h3 class="pub__title">Low-frequency EEG power and coherence differ between drug-induced parkinsonism and Parkinson's disease</h3>
               <p class="pub__authors"><strong>S. Seo</strong>, S. Kim, S.-P. Kim, J.-H. Kim, S. Y. Kang &amp; D. Chung</p>
               <p class="pub__venue"><cite>Clinical Neurophysiology</cite>, 168, 131&ndash;138</p>
+              <p class="pub__summary">Resting-state EEG separates drug-induced parkinsonism from Parkinson&#39;s disease through higher theta power and delta coherence.</p>
             </div>
             <span class="pub__arrow" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -313,6 +384,7 @@
               <h3 class="pub__title">Computational and Histological Analyses for Investigating Mechanical Interaction of Thermally Drawn Fiber Implants with Brain Tissue</h3>
               <p class="pub__authors">K. Kim, C. Sung, J. Lee, J. Won, W. Jeon, <strong>S. Seo</strong>, K. Yoon &amp; S. Park</p>
               <p class="pub__venue"><cite>Micromachines</cite>, 12(4), 394</p>
+              <p class="pub__summary">Finite element analysis and histology show that softer fiber implants strain brain tissue less and provoke a smaller immune response.</p>
             </div>
             <span class="pub__arrow" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -603,8 +675,44 @@
   </section>
 
   <!-- Personal -->
+  <!-- Honors & Service -->
+  <section class="section" id="honors">
+    <div class="container">
+      <h2 class="section__title reveal">
+        <span class="section__number" aria-hidden="true">06.</span> Honors &amp; Service
+      </h2>
+      <div class="honors__grid">
+        <div class="honors__col reveal">
+          <h3 class="honors__heading">Honors &amp; Awards</h3>
+          <ul class="honors__list">
+            <li><span class="honors__when">2026</span><div><p class="honors__what">Outstanding Paper Award</p><p class="honors__where">Brain Engineering Society of Korea 2026, oral presentation</p></div></li>
+            <li><span class="honors__when">2022</span><div><p class="honors__what">Excellent Research Award, 2nd Place</p><p class="honors__where">Department of Biomedical Engineering, UNIST</p></div></li>
+            <li><span class="honors__when">2021</span><div><p class="honors__what">Student Creative Research Project, 1st Place</p><p class="honors__where">Smart Media Service Research Center, Korea University</p></div></li>
+            <li><span class="honors__when">2020</span><div><p class="honors__what">Student Creative Research Project, 2nd Place</p><p class="honors__where">Smart Media Service Research Center, Korea University</p></div></li>
+            <li><span class="honors__when">2019, 2020</span><div><p class="honors__what">Outstanding Grades for the Semester</p><p class="honors__where">UNIST</p></div></li>
+            <li><span class="honors__when">2019 &ndash; Present</span><div><p class="honors__what">National Science &amp; Engineering Scholarship</p><p class="honors__where">Korea Student Aid Foundation (Korean Government), full scholarship</p></div></li>
+          </ul>
+        </div>
+        <div class="honors__col reveal">
+          <h3 class="honors__heading">Teaching</h3>
+          <ul class="honors__list">
+            <li><span class="honors__when">Fall 2026</span><div><p class="honors__what">AI-based Neural Data Science</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
+            <li><span class="honors__when">Spring 2026</span><div><p class="honors__what">Machine Learning Methods for Neuroengineering</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
+            <li><span class="honors__when">Fall 2025</span><div><p class="honors__what">Brain &amp; Cognitive Engineering</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
+          </ul>
+          <h3 class="honors__heading honors__heading--spaced">Peer Review</h3>
+          <ul class="honors__list">
+            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Journal of Neural Engineering</cite></p><p class="honors__where">Co-reviewer with Prof. Sung-Phil Kim</p></div></li>
+            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Frontiers in Network Physiology</cite></p><p class="honors__where">Reviewer</p></div></li>
+            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Frontiers in Digital Health</cite></p><p class="honors__where">Reviewer</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- TODO(content): hidden until real photos exist. To bring it back: remove the
-       hidden attribute, restore the nav link above, and renumber Contact to 07. -->
+       hidden attribute, restore the nav link above, and renumber the sections after it. -->
   <section class="section" id="personal" hidden>
     <div class="container">
       <h2 class="section__title reveal">
@@ -665,7 +773,7 @@
   <section class="section section--alt" id="contact">
     <div class="container">
       <h2 class="section__title reveal">
-        <span class="section__number" aria-hidden="true">06.</span> Contact
+        <span class="section__number" aria-hidden="true">07.</span> Contact
       </h2>
       <p class="contact__intro reveal">Interested in collaborating or have questions about my research? I'd love to hear from you.</p>
       <div class="contact__links reveal">
