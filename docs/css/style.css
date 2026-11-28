@@ -2409,8 +2409,8 @@ h1, h2, h3, h4 {
 
 .news__list time {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent-label);
   margin-bottom: 0.35rem;
