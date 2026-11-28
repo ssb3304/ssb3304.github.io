@@ -81,6 +81,28 @@
     ]
   }
   </script>
+  <!-- Google Analytics 4. Loads only on the live host, so local previews are not counted. -->
+  <script>
+    if (location.hostname === 'ssb3304.github.io') {
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KTM051XL89';
+      document.head.appendChild(gaScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-KTM051XL89');
+      // Enhanced measurement already records outbound links and PDF downloads.
+      // These two add a named event for the CV buttons and the email link.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (href.indexOf('mailto:') === 0) gtag('event', 'email_click');
+        else if (href.indexOf('documents/') === 0) gtag('event', 'cv_download', { link_location: a.closest('.hero') ? 'hero' : 'about' });
+      });
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
