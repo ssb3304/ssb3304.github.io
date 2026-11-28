@@ -578,14 +578,14 @@
   // ── Typing Effect (hero subtitle) ────────────────────────────
   // Types the research thesis out character by character. Set up before the hero
   // entrance so the subtitle is already cleared when it fades in (no flash of the
-  // full line). Skipped under reduced-motion and on same-session revisits (the
-  // subtitle then simply keeps its static text). While typing, the full sentence
+  // full line). It plays on every load (owner's choice) and is skipped only under
+  // reduced-motion. While typing, the full sentence
   // stays in the accessibility tree via aria-label and the box height is
   // reserved so nothing below it jumps; both are undone once typing completes.
   // try/catch: a failure in this decorative block must never stop the hero
   // entrance below from running.
   const subtitle = document.querySelector('.hero__subtitle');
-  if (subtitle && !heroSeen && !prefersReduced.matches) {
+  if (subtitle && !prefersReduced.matches) {
     try {
       const fullText = subtitle.textContent.trim();
       subtitle.setAttribute('aria-label', fullText);
