@@ -1198,14 +1198,6 @@ html:not(.js) .theme-toggle {
   display: none;
 }
 
-.pub__summary {
-  margin-top: 0.5rem;
-  max-width: 68ch;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
 .pub__footnote {
   margin-top: 1.75rem;
   font-size: 0.85rem;
