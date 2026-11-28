@@ -64,12 +64,15 @@
   --accent-label: var(--accent);
   /* Neutral hairline for list rows (the blue --border is invisible on navy) */
   --divider: rgba(148, 163, 184, 0.18);
+  /* Research illustrations: inner surface and the warm second hue */
+  --fig-surface: #182033;
+  --fig-warm: #fbbf24;
 
   color-scheme: dark;
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Fira Code', monospace;
 
   /* Spacing */
   --section-pad: clamp(4rem, 10vh, 7rem);
@@ -130,6 +133,8 @@
   --scrollbar-thumb: rgba(29, 78, 216, 0.28);
   --accent-label: #1d4ed8;          /* 6.2:1 even under the cursor glow */
   --divider: rgba(15, 23, 42, 0.12);
+  --fig-surface: #f6f9fe;
+  --fig-warm: #b45309;
 
   --selection-bg: #1d4ed8;
   --selection-fg: #fff;
@@ -860,7 +865,7 @@ html:not(.js) .theme-toggle {
    tokens through the .fig-* classes below. */
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center;
   padding: 3rem 0;
@@ -988,67 +993,45 @@ html:not(.js) .theme-toggle {
   color: var(--text-primary);
 }
 
-/* Schematic primitives */
-.fig-line {
-  fill: none;
-  stroke: var(--text-muted);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* Illustration primitives. Every color comes from a theme token, so the
+   drawings follow the light and dark themes. */
+.fig-head { fill: var(--fig-surface); stroke: var(--text-muted); stroke-width: 2; }
+.fig-head-line { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fig-guide { fill: none; stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.25; }
+.fig-node { fill: var(--text-muted); opacity: 0.75; }
+.fig-halo { fill: var(--accent); opacity: 0.2; }
+.fig-cool { fill: var(--accent); }
+.fig-warm { fill: var(--fig-warm); }
+.fig-neutral { fill: var(--text-muted); opacity: 0.7; }
+.fig-arc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0.8; }
+.fig-trace { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.fig-card { fill: var(--fig-surface); stroke: var(--divider); stroke-width: 1; }
+.fig-screen { fill: var(--fig-surface); stroke: var(--text-muted); stroke-width: 2; }
+.fig-rule { fill: none; stroke: var(--divider); stroke-width: 1; }
+.fig-track { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+.fig-flow { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fig-dash { stroke-dasharray: 2 8; }
+.fig-streak2 { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0.4; }
+.fig-link { fill: none; stroke: var(--text-muted); stroke-width: 1.5; opacity: 0.5; }
+.fig-gaze { fill: none; stroke: var(--fig-warm); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fig-item-a { fill: var(--accent); opacity: 0.55; }
+.fig-item-b { fill: var(--text-muted); opacity: 0.45; }
+.fig-item-c { fill: var(--accent); opacity: 0.25; }
+.fig-bar-ghost { fill: var(--text-muted); opacity: 0.25; }
+.fig-glow-a { stop-color: var(--accent); stop-opacity: 0.1; }
+.fig-glow-b { stop-color: var(--accent); stop-opacity: 0; }
+.fig-heat-a { stop-color: var(--fig-warm); stop-opacity: 0.35; }
+.fig-heat-b { stop-color: var(--fig-warm); stop-opacity: 0; }
 
-.fig-accent {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.fig-dashed {
-  stroke-dasharray: 5 5;
-}
-
-.fig-streak {
-  stroke: var(--accent);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0.45;
-}
-
-.fig-accent-fill {
-  fill: var(--accent);
-}
-
-.fig-dot {
-  fill: var(--text-muted);
-  opacity: 0.6;
-}
-
-.fig-box {
-  fill: var(--accent-subtle);
-  stroke: var(--border-hover);
-  stroke-width: 1.2;
-}
-
-.fig-cell {
-  fill: var(--bg-card-hover);
-  stroke: var(--border-hover);
-  stroke-width: 1;
-}
-
-.fig-label {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  fill: var(--text-secondary);
-  text-anchor: middle;
-}
-
-.fig-label--strong {
-  font-weight: 600;
-  fill: var(--text-primary);
-}
+.fig-h, .fig-h-cool, .fig-h-warm { font: 600 19px var(--font-sans); fill: var(--text-primary); text-anchor: middle; }
+.fig-h-cool { fill: var(--accent-bright); }
+.fig-h-warm { fill: var(--fig-warm); }
+.fig-s { font: 500 15px var(--font-sans); fill: var(--text-secondary); text-anchor: middle; }
+.fig-xs { font: 500 13px var(--font-sans); fill: var(--text-secondary); text-anchor: middle; }
+.fig-badge { font: 700 14px var(--font-sans); fill: #fff; text-anchor: middle; }
+.fig-start { text-anchor: start; }
+.fig-strong { fill: var(--text-primary); font-weight: 600; }
+.fig-faint { fill: var(--text-muted); }
 
 /* --- Publications --- */
 .pub__list {
@@ -1618,6 +1601,10 @@ html:not(.js) .theme-toggle {
 
   .project__title {
     font-size: 1.25rem;
+  }
+
+  .project__figure {
+    padding: 0.5rem;
   }
 
   .project__points > div {
