@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -109,7 +109,6 @@
         <!-- Personal is hidden until real photos land (the section carries the hidden attribute)
         <li><a href="#personal">Personal</a></li>
         -->
-        <li><a href="#honors">Honors</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav__actions">
@@ -140,6 +139,7 @@
 
   <!-- Hero -->
   <section class="hero" id="hero">
+    <div class="hero__inner">
     <div class="hero__content">
       <p class="hero__greeting reveal">Hello, I'm</p>
       <h1 class="hero__name reveal">
@@ -170,6 +170,17 @@
         </a>
       </div>
     </div>
+    <div class="hero__photo reveal">
+      <div class="about__photo-frame">
+        <!-- Two renditions of the same portrait: the navy studio backdrop
+             dissolves into the dark page; the transparent cutout sits on
+             the light page (CSS swaps them, only one is in the
+             accessibility tree). -->
+        <img src="images/profile.webp" alt="Seungbeom Seo" width="480" height="560" loading="lazy" decoding="async" class="about__photo-img about__photo-img--dark">
+        <img src="images/profile-cutout.webp" alt="Seungbeom Seo" width="413" height="531" loading="lazy" decoding="async" class="about__photo-img about__photo-img--light">
+      </div>
+    </div>
+    </div>
     <div class="hero__scroll-indicator" aria-hidden="true">
       <div class="hero__scroll-line"></div>
     </div>
@@ -182,19 +193,9 @@
         <span class="section__number" aria-hidden="true">01.</span> About
       </h2>
       <div class="about__grid">
-        <div class="about__photo reveal">
-          <div class="about__photo-frame">
-            <!-- Two renditions of the same portrait: the navy studio backdrop
-                 dissolves into the dark page; the transparent cutout sits on
-                 the light page (CSS swaps them, only one is in the
-                 accessibility tree). -->
-            <img src="images/profile.webp" alt="Seungbeom Seo" width="480" height="560" loading="lazy" decoding="async" class="about__photo-img about__photo-img--dark">
-            <img src="images/profile-cutout.webp" alt="Seungbeom Seo" width="413" height="531" loading="lazy" decoding="async" class="about__photo-img about__photo-img--light">
-          </div>
-        </div>
         <div class="about__text reveal">
           <p class="about__lead">
-            I'm an M.S. student in Biomedical Engineering at <strong>UNIST</strong>, working in the BCI Lab under <strong>Prof. Sung-Phil Kim</strong>. My research investigates <em>visual perception paradigms in EEG-based brain&ndash;computer interfaces</em> &mdash; designing systems that read intent directly from the brain.
+            I'm an M.S. student in Biomedical Engineering at <strong>UNIST</strong>, working in the BCI Lab under <strong>Prof. Sung-Phil Kim</strong>. My research investigates <em>visual perception paradigms in EEG-based brain&ndash;computer interfaces</em>, designing systems that read intent directly from the brain.
           </p>
           <p>What drives me is a simple fascination: how neural signals can bridge thought and action. With that lens, I aim to build technologies that</p>
           <ul class="about__goals">
@@ -203,10 +204,10 @@
             <li>support adaptive neurorehabilitation.</li>
           </ul>
           <p>
-            I draw on cognitive neuroscience, signal processing, and machine / deep learning to push BCIs beyond the lab &mdash; toward systems that meet real human needs.
+            I draw on cognitive neuroscience, signal processing, and machine / deep learning to push BCIs beyond the lab, toward systems that meet real human needs.
           </p>
           <p>
-            Beyond research, I'm a food enthusiast and a dedicated traveler. Hunting down authentic local cuisine and unfamiliar cultural narratives keeps my curiosity sharp &mdash; I bring the same taste for adventure to every problem I work on.
+            Beyond research, I'm a food enthusiast and a dedicated traveler. Hunting down authentic local cuisine and unfamiliar cultural narratives keeps my curiosity sharp, and I bring the same taste for adventure to every problem I work on.
           </p>
           <a href="documents/Seungbeom%20Seo%20%E2%80%94%20Curriculum%20Vitae.pdf" class="about__cv-btn" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -433,6 +434,7 @@
             <div class="timeline__content">
               <h4>B.S. in Biomedical Engineering / Electrical Engineering</h4>
               <p class="timeline__org">UNIST</p>
+              <p class="timeline__desc">National Science &amp; Engineering Scholarship, a full government scholarship (2019 &ndash; Present).</p>
             </div>
           </div>
         </div>
@@ -444,7 +446,7 @@
             <div class="timeline__range">2023 &ndash; 2024</div>
             <div class="timeline__content">
               <h4>Republic of Korea Air Force</h4>
-              <p class="timeline__desc">Tactical Air Control Party, Air Support Operations Center &mdash; Republic of Korea&rsquo;s compulsory national service.</p>
+              <p class="timeline__desc">Tactical Air Control Party, Air Support Operations Center (Republic of Korea&#39;s compulsory national service).</p>
             </div>
           </div>
         </div>
@@ -672,42 +674,6 @@
   </section>
 
   <!-- Personal -->
-  <!-- Honors & Service -->
-  <section class="section" id="honors">
-    <div class="container">
-      <h2 class="section__title reveal">
-        <span class="section__number" aria-hidden="true">06.</span> Honors &amp; Service
-      </h2>
-      <div class="honors__grid">
-        <div class="honors__col reveal">
-          <h3 class="honors__heading">Honors &amp; Awards</h3>
-          <ul class="honors__list">
-            <li><span class="honors__when">2026</span><div><p class="honors__what">Outstanding Paper Award</p><p class="honors__where">Brain Engineering Society of Korea 2026, oral presentation</p></div></li>
-            <li><span class="honors__when">2022</span><div><p class="honors__what">Excellent Research Award, 2nd Place</p><p class="honors__where">Department of Biomedical Engineering, UNIST</p></div></li>
-            <li><span class="honors__when">2021</span><div><p class="honors__what">Student Creative Research Project, 1st Place</p><p class="honors__where">Smart Media Service Research Center, Korea University</p></div></li>
-            <li><span class="honors__when">2020</span><div><p class="honors__what">Student Creative Research Project, 2nd Place</p><p class="honors__where">Smart Media Service Research Center, Korea University</p></div></li>
-            <li><span class="honors__when">2019, 2020</span><div><p class="honors__what">Outstanding Grades for the Semester</p><p class="honors__where">UNIST</p></div></li>
-            <li><span class="honors__when">2019 &ndash; Present</span><div><p class="honors__what">National Science &amp; Engineering Scholarship</p><p class="honors__where">Korea Student Aid Foundation (Korean Government), full scholarship</p></div></li>
-          </ul>
-        </div>
-        <div class="honors__col reveal">
-          <h3 class="honors__heading">Teaching</h3>
-          <ul class="honors__list">
-            <li><span class="honors__when">Fall 2026</span><div><p class="honors__what">AI-based Neural Data Science</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
-            <li><span class="honors__when">Spring 2026</span><div><p class="honors__what">Machine Learning Methods for Neuroengineering</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
-            <li><span class="honors__when">Fall 2025</span><div><p class="honors__what">Brain &amp; Cognitive Engineering</p><p class="honors__where">Teaching Assistant, UNIST</p></div></li>
-          </ul>
-          <h3 class="honors__heading honors__heading--spaced">Peer Review</h3>
-          <ul class="honors__list">
-            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Journal of Neural Engineering</cite></p><p class="honors__where">Co-reviewer with Prof. Sung-Phil Kim</p></div></li>
-            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Frontiers in Network Physiology</cite></p><p class="honors__where">Reviewer</p></div></li>
-            <li><span class="honors__when">2026</span><div><p class="honors__what"><cite>Frontiers in Digital Health</cite></p><p class="honors__where">Reviewer</p></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- TODO(content): hidden until real photos exist. To bring it back: remove the
        hidden attribute, restore the nav link above, and renumber the sections after it. -->
   <section class="section" id="personal" hidden>
@@ -770,7 +736,7 @@
   <section class="section section--alt" id="contact">
     <div class="container">
       <h2 class="section__title reveal">
-        <span class="section__number" aria-hidden="true">07.</span> Contact
+        <span class="section__number" aria-hidden="true">06.</span> Contact
       </h2>
       <p class="contact__intro reveal">Interested in collaborating or have questions about my research? I'd love to hear from you.</p>
       <div class="contact__links reveal">
@@ -803,7 +769,7 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <p>&copy; 2026 Seungbeom Seo. Built with care.</p>
+    <p>&copy; 2026 Seungbeom Seo</p>
   </footer>
 
   <script src="js/main.js?v=7"></script>

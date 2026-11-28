@@ -1320,70 +1320,6 @@ html:not(.js) .theme-toggle {
   line-height: 1.5;
 }
 
-/* --- Honors & Service --- */
-.honors__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem 4rem;
-}
-
-.honors__heading {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-label);
-  margin-bottom: 1.25rem;
-}
-
-.honors__heading--spaced {
-  margin-top: 2.75rem;
-}
-
-.honors__list li {
-  display: grid;
-  grid-template-columns: 7.25rem 1fr;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--divider);
-}
-
-.honors__list li:first-child {
-  padding-top: 0;
-}
-
-.honors__list li:last-child {
-  border-bottom: 0;
-}
-
-.honors__when {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-  color: var(--text-muted);
-  padding-top: 0.1rem;
-}
-
-.honors__what {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text-primary);
-}
-
-.honors__what cite {
-  font-style: italic;
-  font-weight: 500;
-}
-
-.honors__where {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
 /* --- Timeline --- */
 .timeline {
   position: relative;
@@ -1685,15 +1621,6 @@ html:not(.js) .theme-toggle {
   }
 
   .project__points > div {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-
-  .honors__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .honors__list li {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
@@ -2334,6 +2261,190 @@ html:not(.js) .theme-toggle {
 }
 
 /* ============================================================
+   Design pass (2026-11): fewer template tells.
+   - mono is kept for years and dates only; labels use the text face
+   - squared-off buttons and chips instead of pills
+   - flat figure cards (one hairline, no shadow)
+   - left-aligned two-column hero with the portrait
+   --font-display lets headings take a different face from body text.
+   ============================================================ */
+:root {
+  --font-display: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.hero__greeting {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.section__number {
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: 0.5em;
+  margin-right: 0.5rem;
+}
+
+.timeline__group-title,
+.project__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project__points dt,
+.toolbox dt {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pub__type,
+.pub__status {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 4px;
+}
+
+.hero__status {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  border-radius: 6px;
+}
+
+.hero__cta,
+.contact__link,
+.about__cv-btn {
+  border-radius: 6px;
+}
+
+.back-to-top {
+  border-radius: 8px;
+}
+
+.project__figure,
+[data-theme="light"] .project__figure {
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Hero: text left, portrait right, on the same grid as the sections */
+.hero {
+  padding: 2rem 0;
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero__content {
+  text-align: left;
+  max-width: none;
+}
+
+.hero__subtitle {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hero__actions {
+  justify-content: flex-start;
+}
+
+.hero__photo .about__photo-frame {
+  width: 340px;
+  height: 400px;
+}
+
+/* About is text only now that the portrait lives in the hero */
+.about__grid {
+  grid-template-columns: 1fr;
+}
+
+.about__text {
+  max-width: 46rem;
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .hero__photo {
+    order: -1;
+  }
+
+  .hero__photo .about__photo-frame {
+    width: 150px;
+    height: 176px;
+  }
+
+  /* Stacked content is taller than the screen: clear the fixed nav, and drop
+     the scroll cue that would otherwise cross the buttons */
+  .hero {
+    padding-top: calc(var(--nav-h) + 1.5rem);
+  }
+
+  .hero__scroll-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .about__grid {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .about__cv-btn {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    align-items: flex-start;
+  }
+
+  .hero__status {
+    font-size: 0.8rem;
+  }
+
+  .hero__subtitle {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ============================================================
    Print — PIs do circulate applicant materials on paper
    ============================================================ */
 @media print {
@@ -2437,7 +2548,7 @@ html:not(.js) .theme-toggle {
 
   a { color: #111 !important; text-decoration: underline; }
 
-  .project, .honors__list li, .conf-card, .pub__item, .timeline__item, .conf-item {
+  .project, .conf-card, .pub__item, .timeline__item, .conf-item {
     break-inside: avoid;
     border-color: #ccc !important;
     box-shadow: none !important;
